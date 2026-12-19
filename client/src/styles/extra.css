@@ -1,0 +1,23 @@
+/* Small additions made for the React version */
+.form-msg{margin-top:10px;font-size:14px;font-weight:600}
+.form-msg.err{color:#c4290a}
+.btn:disabled{opacity:.85;cursor:default}
+#cx{cursor:pointer}
+
+/* --- Submission flow: form leaves fast, green thank-you pop shows ~3s --- */
+#gate{transition:opacity .2s}
+#gate.out #pop{transition:none;animation:popfast .22s ease-in both}
+@keyframes popfast{to{opacity:0;transform:scale(.92) translateY(14px)}}
+.form-leave{animation:formfast .25s ease-in both;pointer-events:none}
+@keyframes formfast{to{opacity:0;transform:scale(.97) translateY(8px)}}
+.success-pop{position:fixed;top:50%;left:50%;z-index:400;width:min(88vw,380px);padding:30px 26px 26px;text-align:center;color:#fff;background:linear-gradient(145deg,#22b95f,#13834a);border-radius:24px;border:2px solid #b8f2cd;box-shadow:0 24px 70px #0f6b3a66,0 0 0 0 #3ddc84aa;transform:translate(-50%,-50%);animation:sp-life 3s cubic-bezier(.2,.9,.25,1) both,sp-glow 1.4s .25s ease-out 2}
+.success-pop p{color:#fff!important;margin:14px 0 0;font:700 17px/1.4 Arial,sans-serif}
+.sp-ic{width:76px;height:76px;margin:0 auto;border-radius:50%;background:#ffffff26;display:grid;place-items:center;animation:sp-ic .5s .1s cubic-bezier(.2,1.4,.4,1) both}
+.sp-ic svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sp-ic circle{stroke-dasharray:145;stroke-dashoffset:145;animation:sp-draw .55s .15s ease-out forwards}
+.sp-ic path{stroke-dasharray:40;stroke-dashoffset:40;animation:sp-draw .4s .6s ease-out forwards}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-ic{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp-life{0%{opacity:0;transform:translate(-50%,-44%) scale(.6)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}15%{transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-54%) scale(.94)}}
+@keyframes sp-glow{to{box-shadow:0 24px 70px #0f6b3a66,0 0 0 34px #3ddc8400}}
+@media(prefers-reduced-motion:reduce){.success-pop,.sp-ic,.sp-ic circle,.sp-ic path{animation-duration:.01s}.success-pop{animation:none}}
